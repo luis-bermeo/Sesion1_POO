@@ -7,6 +7,17 @@ class Producto:
         self.precio = precio
         self.stock = stock
 
+    def vender(self, cantidad):
+        if cantidad <= self.stock:
+            self.stock -= cantidad
+            print(f"Venta realizada. Stock restante: {self.stock}")
+        else:
+            print(f"[ERROR] Stock insuficiente para la referencia {self.referencia}")
+
+    def reponer(self, cantidad):
+        self.stock += cantidad
+        print(f"Stock actualizado: {self.stock}")
+
 
 # MAIN (código de prueba)
 if __name__ == "__main__":
